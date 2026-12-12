@@ -1,0 +1,15 @@
+{
+  "type": "release-smoke-order",
+  "id": "615113cf-7807-4ef9-ade1-8e9bd355e233",
+  "project": {
+    "id": 6,
+    "label": "TSMK-2002",
+    "target": "乙站读者页独立放行验证内容不同",
+    "steps": "1.打开乙站读者页 2.核读独立正文 3.完成本站放行"
+  },
+  "version": "3.3.0",
+  "buildId": "f691a6031a8dec691d3b279dda8b6a7cf62aa306a46ec878346c92c4064da56c",
+  "publishedAt": "2026-12-12T10:33:32.326Z",
+  "expectedText": "南岭服务上线",
+  "digest": "31bb8c3b7870488e65e6870bd19d5ff46edea386ad5cf3aec117e552075269dc"
+}

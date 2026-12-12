@@ -1,0 +1,2 @@
+2026/12/12-10:45:06.079 7e73 Creating DB /workspace/e2e/profiles/capacity-small-producer/Default/shared_proto_db/metadata since it was missing.
+2026/12/12-10:45:06.091 7e73 Reusing MANIFEST /workspace/e2e/profiles/capacity-small-producer/Default/shared_proto_db/metadata/MANIFEST-000001

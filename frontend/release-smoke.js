@@ -3,7 +3,8 @@ import { downloadJSON } from './json-download.js';
 import { readableNotices } from './notices.js';
 import {
   acceptReceipt, acceptedReceipts, confirmedProjects, createOrder, createReceipt, findOrder,
-  observeMarkup, readOrder, readReceipt, samePublication, saveOrder,
+  holdPendingReceipt, lookupByOrderId, observeMarkup, readOrder, readReceipt, samePublication,
+  saveOrder, receiptMatchesOrder, pendingReceipts, removePendingReceipt,
 } from './release-smoke-records.js';
 
 const element = id => document.getElementById(`smoke-${id}`);
@@ -56,6 +57,73 @@ function coordinator() {
       line.textContent = `${record.project} · ${record.version} · ${record.publishedAt} · 实际读到：${record.observedText}`;
       return line;
     }));
+    renderPending();
+  }
+
+  function renderPending() {
+    const list = element('pending');
+    list.replaceChildren(...pendingReceipts().map(record => {
+      const line = document.createElement('li');
+      line.textContent = `${record.id} · ${record.version} · 检查于 ${record.checkedAt} · 待核原因：${record.reason}`;
+      const accept = document.createElement('button');
+      accept.type = 'button';
+      accept.textContent = '核定后当场验收';
+      accept.addEventListener('click', async () => {
+        const verdict = tryAccept(record.id, record);
+        if (!verdict.ok) {
+          element('accept-result').textContent = verdict.message;
+          return;
+        }
+        try {
+          const accepted = await finalizeAcceptance(verdict.receipt, verdict.order, verdict.notice);
+          element('accept-result').textContent = `已验收 ${accepted.project} · ${accepted.version} 的检查回执。`;
+        } catch (error) {
+          element('accept-result').textContent = error.message;
+        }
+        refresh();
+      });
+      const discard = document.createElement('button');
+      discard.type = 'button';
+      discard.textContent = '退回待核';
+      discard.addEventListener('click', () => {
+        removePendingReceipt(record.id);
+        element('accept-result').textContent = `已退回回执 ${record.id} 的待核登记。`;
+        refresh();
+      });
+      line.append(accept, discard);
+      return line;
+    }));
+  }
+
+  // 完整验收规则；返回 ok=false 时给出原因，供待核箱当场验收复用。
+  function validateAcceptance(receipt, order) {
+    if (!order || !receiptMatchesOrder(receipt, order)) {
+      return { ok: false, reason: '回执与本机发出的检查单不符。' };
+    }
+    if (!atSameProject(order.project)) return { ok: false, reason: '原测试已变更，请重新发出检查。' };
+    const notice = publicNotice(order.version);
+    if (!samePublication(notice, order)) return { ok: false, reason: '正式简报已变更，请重新发出检查。' };
+    return { ok: true, notice, order };
+  }
+
+  async function finalizeAcceptance(receipt, matchedOrder, notice) {
+    const expected = await observeMarkup(document.createElement('article'), notice.markup);
+    if (receipt.observation.digest !== matchedOrder.digest || expected.digest !== matchedOrder.digest ||
+        expected.text !== receipt.observation.text || !expected.text.includes(matchedOrder.expectedText)) {
+      throw new Error('回执中的读值与检查单不符。');
+    }
+    if (!atSameProject(matchedOrder.project) || !samePublication(notice, publicNotice(notice.version))) {
+      throw new Error('测试或发布已变更，请重新发出检查。');
+    }
+    return acceptReceipt(receipt, matchedOrder);
+  }
+
+  function tryAccept(id, receiptInput) {
+    const receipt = receiptInput ?? (() => { throw new Error('缺少回执。'); })();
+    const matchedOrder = findOrder(id);
+    const verdict = validateAcceptance(receipt, matchedOrder);
+    if (!verdict.ok) return { ok: false, message: verdict.reason };
+    return { ok: true, order: matchedOrder, notice: verdict.notice, receipt };
   }
 
   submit(element('issue'), element('issue-result'), async () => {
@@ -74,23 +142,37 @@ function coordinator() {
   submit(element('accept'), element('accept-result'), async () => {
     const receipt = readReceipt(await element('receipt-file').files[0].text());
     const order = findOrder(receipt.id);
-    if (!order || order.project.id !== receipt.projectId || !samePublication(order, receipt)) {
-      throw new Error('回执与本机发出的检查单不符。');
+    const verdict = validateAcceptance(receipt, order);
+    if (!verdict.ok) {
+      // 接班核对期间迟到、或本机暂未持有对应检查单：先收下待核，不阻断办理。
+      holdPendingReceipt(receipt, verdict.reason);
+      refresh();
+      element('accept-result').textContent = `${verdict.reason} 已收入待核回执箱，核定业务归属后可当场验收。`;
+      return;
     }
-    if (!atSameProject(order.project)) throw new Error('原测试已变更，请重新发出检查。');
-    const notice = publicNotice(order.version);
-    if (!samePublication(notice, order)) throw new Error('正式简报已变更，请重新发出检查。');
-    const expected = await observeMarkup(document.createElement('article'), notice.markup);
-    if (receipt.observation.digest !== order.digest || expected.digest !== order.digest ||
-        expected.text !== receipt.observation.text || !expected.text.includes(order.expectedText)) {
-      throw new Error('回执中的读值与检查单不符。');
-    }
-    if (!atSameProject(order.project) || !samePublication(notice, publicNotice(notice.version))) {
-      throw new Error('测试或发布已变更，请重新发出检查。');
-    }
-    const record = acceptReceipt(receipt, order);
+    const record = await finalizeAcceptance(receipt, verdict.order, verdict.notice);
     refresh();
     element('accept-result').textContent = `已验收 ${record.project} · ${record.version} 的检查回执。`;
+  });
+
+  element('lookup').addEventListener('submit', event => {
+    event.preventDefault();
+    const id = element('lookup-id').value.trim();
+    const result = element('lookup-result');
+    if (!id) {
+      result.textContent = '请输入原检查单号。';
+      return;
+    }
+    const found = lookupByOrderId(id);
+    if (found.status === 'accepted') {
+      result.textContent = `单号 ${id} 已验收：${found.record.project} · ${found.record.version}，验收时间 ${found.record.acceptedAt}。`;
+    } else if (found.status === 'pending') {
+      result.textContent = `单号 ${id} 在待核箱中：${found.record.version}，检查于 ${found.record.checkedAt}。`;
+    } else if (found.status === 'issued') {
+      result.textContent = `单号 ${id} 的检查单已发出，尚未收到回执。`;
+    } else {
+      result.textContent = `本机查不到单号 ${id}。`;
+    }
   });
 
   window.addEventListener('storage', refresh);

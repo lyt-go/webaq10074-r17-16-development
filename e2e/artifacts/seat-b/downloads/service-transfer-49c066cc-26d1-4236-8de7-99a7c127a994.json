@@ -1,0 +1,14 @@
+{
+  "type": "smoke-service-transfer",
+  "id": "49c066cc-26d1-4236-8de7-99a7c127a994",
+  "site": "乙站",
+  "smokeId": "8cdc666b-f272-42cf-a6bc-6b2cbf945bb3",
+  "project": "TSMK-2002",
+  "releasedAt": "2026-12-12T10:37:09.634Z",
+  "delivery": {
+    "version": "3.3.0",
+    "buildId": "f691a6031a8dec691d3b279dda8b6a7cf62aa306a46ec878346c92c4064da56c",
+    "publishedAt": "2026-12-12T10:37:07.214Z",
+    "markup": "<p>乙站独立正文 南岭服务上线</p>"
+  }
+}

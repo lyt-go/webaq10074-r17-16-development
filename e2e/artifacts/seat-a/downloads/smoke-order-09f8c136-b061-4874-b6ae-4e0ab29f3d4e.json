@@ -1,0 +1,15 @@
+{
+  "type": "release-smoke-order",
+  "id": "09f8c136-b061-4874-b6ae-4e0ab29f3d4e",
+  "project": {
+    "id": 6,
+    "label": "TSMK-2001",
+    "target": "甲站读者页接班全流程验证内容",
+    "steps": "1.打开甲站读者页 2.核读正式正文 3.回传检查回执"
+  },
+  "version": "3.2.0",
+  "buildId": "fd10a3c99e183c29880100d58cee47af1735e3410d9614d3d8c151d6d7bdc991",
+  "publishedAt": "2026-12-12T10:30:07.046Z",
+  "expectedText": "北岭步道开放",
+  "digest": "2861141e1bc9dad01b8c3d3e428e871b5058b88af5af2b1a38a0645819d1a097"
+}

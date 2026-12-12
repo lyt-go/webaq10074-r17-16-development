@@ -49,6 +49,7 @@ export default defineConfig({
         shuttleDeparture: 'site-shuttle-departure.html',
         shuttleDisplay: 'site-shuttle-display.html',
         shuttleDriver: 'shuttle-driver.html',
+        fullBackup: 'workbench-backup.html',
       },
     },
     sourcemap: process.env.INTERNAL_DEBUG === '1' ? 'hidden' : false,

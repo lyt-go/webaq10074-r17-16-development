@@ -1,0 +1,23 @@
+{
+  "cpuThrottle": 6,
+  "resourceRecords": 11505,
+  "measuredAt": "2026-12-12T10:45:06.977Z",
+  "largeExport": {
+    "elapsedMs": 729,
+    "count": 1,
+    "max": 55,
+    "over100": 0
+  },
+  "largeImport": {
+    "elapsedMs": 784,
+    "count": 0,
+    "max": 0,
+    "over100": 0,
+    "status": "接班完成：按release-verify-desk-full-backup 第 1 版合并 4 个台账，工作台条目合计 11573 条，用时 731 毫秒。"
+  },
+  "smallExport": {
+    "count": 0,
+    "max": 0,
+    "over100": 0
+  }
+}

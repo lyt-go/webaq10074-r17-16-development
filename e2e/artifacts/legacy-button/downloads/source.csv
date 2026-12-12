@@ -1,0 +1,6 @@
+﻿"id","资源路径","哈希指纹","加载顺序","稿件标识","经手编辑","登记日期","备注","status"
+"1","/dist/js/app.bundle.abc123.js","a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b2","1","SRCE-0001","李明","2025-12-01","主应用JS入口，关联完整性校验INTG-0001和CDN分发CDNP-0001","已确认"
+"2","/dist/css/theme.main.def456.css","b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b2c3","2","SRCE-0002","王芳","2025-12-01","主题CSS，关联压缩配置CMPR-0001","已确认"
+"3","/dist/js/vendor.chunk.789.js","c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b2c3d4","3","SRCE-0003","赵强","2025-12-02","第三方供应商chunk包，关联完整性校验INTG-0002","待确认"
+"4","/dist/js/lazy-loader.modern.js","d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b2c3d4e5","5","SRCE-0004","李明","2025-12-03","延迟加载模块，关联预载清单PREA-0002","草稿"
+"5","/dist/js/legacy.polyfill.old.js","e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b2c3d4e5f6","8","SRCE-0005","王芳","2025-11-01","旧版polyfill已废弃，关联回滚预案ROLB-0003","已撤回"

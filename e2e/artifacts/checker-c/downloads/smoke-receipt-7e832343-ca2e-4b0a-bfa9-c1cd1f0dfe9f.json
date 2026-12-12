@@ -1,0 +1,14 @@
+{
+  "type": "release-smoke-receipt",
+  "id": "7e832343-ca2e-4b0a-bfa9-c1cd1f0dfe9f",
+  "projectId": 6,
+  "projectOriginalId": 6,
+  "version": "3.2.0",
+  "buildId": "fd10a3c99e183c29880100d58cee47af1735e3410d9614d3d8c151d6d7bdc991",
+  "publishedAt": "2026-12-12T10:25:58.040Z",
+  "observation": {
+    "digest": "2861141e1bc9dad01b8c3d3e428e871b5058b88af5af2b1a38a0645819d1a097",
+    "text": "甲站正式正文 北岭步道开放"
+  },
+  "checkedAt": "2026-12-12T10:25:59.135Z"
+}

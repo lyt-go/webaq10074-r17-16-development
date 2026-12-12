@@ -7,7 +7,7 @@
   <link rel="stylesheet" href="./release-pages.css">
 </head>
 <body>
-  <nav><a href="/">返回工作台</a><a href="./test2">冒烟测试记录</a><a href="./release-audit.html">发布包验收</a></nav>
+  <nav><a href="/">返回工作台</a><a href="./test2">冒烟测试记录</a><a href="./release-audit.html">发布包验收</a><a href="./workbench-backup.html">全库接班备份</a></nav>
   <main>
     <h1 id="smoke-title">发布冒烟检查</h1>
     <section id="smoke-issue-section">
@@ -42,6 +42,14 @@
       </form>
       <output id="smoke-accept-result" role="status"></output>
       <ul id="smoke-accepted" aria-label="已验收检查"></ul>
+      <h3>待核回执箱</h3>
+      <p>接班核对期间迟到、或本机暂未持有对应检查单的回执先收在此处，业务归属核定后可当场验收。</p>
+      <ul id="smoke-pending" aria-label="待核回执"></ul>
+      <form id="smoke-lookup">
+        <label>原检查单号 <input id="smoke-lookup-id" required></label>
+        <button type="submit">按原单号查询实际状态</button>
+      </form>
+      <output id="smoke-lookup-result" role="status"></output>
     </section>
   </main>
   <script type="module" src="./release-smoke.js"></script>

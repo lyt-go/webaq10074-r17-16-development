@@ -1,0 +1,5 @@
+2026/12/12-10:44:57.687 7c90 Creating DB /workspace/e2e/profiles/capacity-producer/Default/Local Storage/leveldb since it was missing.
+2026/12/12-10:44:57.695 7c90 Reusing MANIFEST /workspace/e2e/profiles/capacity-producer/Default/Local Storage/leveldb/MANIFEST-000001
+2026/12/12-10:44:59.241 7c95 Level-0 table #5: started
+2026/12/12-10:44:59.250 7c95 Level-0 table #5: 22602 bytes OK
+2026/12/12-10:44:59.252 7c95 Delete type=0 #3

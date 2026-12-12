@@ -1,0 +1,14 @@
+{
+  "type": "smoke-service-transfer",
+  "id": "ebf6480b-8386-4845-9086-79e200b92555",
+  "site": "甲站",
+  "smokeId": "dee674d2-ad68-46a4-abea-bf3a247aeb08",
+  "project": "TSMK-2001",
+  "releasedAt": "2026-12-12T10:42:07.105Z",
+  "delivery": {
+    "version": "3.2.0",
+    "buildId": "fd10a3c99e183c29880100d58cee47af1735e3410d9614d3d8c151d6d7bdc991",
+    "publishedAt": "2026-12-12T10:41:56.506Z",
+    "markup": "<p>甲站正式正文 北岭步道开放</p>"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "type": "release-smoke-receipt",
+  "id": "7c3706ce-ff39-49cf-8f0f-57aae19327db",
+  "projectId": 6,
+  "projectOriginalId": 6,
+  "version": "3.3.0",
+  "buildId": "f691a6031a8dec691d3b279dda8b6a7cf62aa306a46ec878346c92c4064da56c",
+  "publishedAt": "2026-12-12T10:39:00.310Z",
+  "observation": {
+    "digest": "31bb8c3b7870488e65e6870bd19d5ff46edea386ad5cf3aec117e552075269dc",
+    "text": "乙站独立正文 南岭服务上线"
+  },
+  "checkedAt": "2026-12-12T10:39:02.375Z"
+}

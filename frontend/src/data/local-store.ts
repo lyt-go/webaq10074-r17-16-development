@@ -1,3 +1,4 @@
+import { readStoreValue, writeStoreValue, writeStoreValueAsync } from '../../workbench-storage.js'
 import { SEED_ROWS } from './seed'
 import type { EntryRow } from './types'
 
@@ -13,16 +14,15 @@ function readStorage(): Record<string, EntryRow[]> {
   if (typeof window === 'undefined' || !window.localStorage) {
     return fallback
   }
-  const raw = window.localStorage.getItem(STORAGE_KEY)
-  if (!raw) {
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(fallback))
+  const stored = readStoreValue(STORAGE_KEY) as Record<string, EntryRow[]> | undefined
+  if (!stored) {
+    writeStoreValue(STORAGE_KEY, clone(fallback))
     return fallback
   }
   try {
-    const parsed = JSON.parse(raw) as Record<string, EntryRow[]>
-    return { ...fallback, ...parsed }
+    return { ...fallback, ...stored }
   } catch {
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(fallback))
+    writeStoreValue(STORAGE_KEY, clone(fallback))
     return fallback
   }
 }
@@ -44,7 +44,15 @@ export function saveRows(key: string, rows: EntryRow[]): void {
   const next = { ...allRows(), [key]: rows }
   cache = next
   if (typeof window !== 'undefined' && window.localStorage) {
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(next))
+    writeStoreValue(STORAGE_KEY, next)
+  }
+}
+
+// 全库接班导入等大批量场景使用：分片之间让出主线程，避免长任务。
+export async function saveAllRowsAsync(rows: Record<string, EntryRow[]>): Promise<void> {
+  cache = rows
+  if (typeof window !== 'undefined' && window.localStorage) {
+    await writeStoreValueAsync(STORAGE_KEY, rows)
   }
 }
 

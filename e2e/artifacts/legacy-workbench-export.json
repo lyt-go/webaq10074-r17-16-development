@@ -1,0 +1,32 @@
+{
+  "test2": [
+    {
+      "id": 1,
+      "status": "已确认",
+      "pending": false,
+      "abnormal": false,
+      "测试目标": "旧备份里的冒烟验证目标内容",
+      "测试步骤": "1.打开页面 2.核读正文 3.确认结果",
+      "通过标记": "通过",
+      "稿件标识": "TSMK-9001",
+      "经手编辑": "旧设备",
+      "登记日期": "2026-12-01",
+      "备注": "旧格式接班材料"
+    }
+  ],
+  "source": [
+    {
+      "id": 1,
+      "status": "已确认",
+      "pending": false,
+      "abnormal": false,
+      "资源路径": "/dist/legacy/chunk.js",
+      "哈希指纹": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "加载顺序": "1",
+      "稿件标识": "SRCE-9001",
+      "经手编辑": "旧设备",
+      "登记日期": "2026-12-01",
+      "备注": "旧格式资源记录"
+    }
+  ]
+}

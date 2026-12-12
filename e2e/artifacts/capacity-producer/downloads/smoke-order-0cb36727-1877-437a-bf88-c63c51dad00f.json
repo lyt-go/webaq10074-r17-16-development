@@ -1,0 +1,15 @@
+{
+  "type": "release-smoke-order",
+  "id": "0cb36727-1877-437a-bf88-c63c51dad00f",
+  "project": {
+    "id": 6,
+    "label": "TSMK-7001",
+    "target": "容量设备真实冒烟检查目标内容",
+    "steps": "1.打开读者页 2.核读正式正文 3.回传检查回执"
+  },
+  "version": "3.2.0",
+  "buildId": "fd10a3c99e183c29880100d58cee47af1735e3410d9614d3d8c151d6d7bdc991",
+  "publishedAt": "2026-12-12T10:39:45.827Z",
+  "expectedText": "北岭步道开放",
+  "digest": "61e35dfba06b3d4796e2a04b1dccb9da92f3ee5fe4a2bbe9e7bd8935f383a441"
+}

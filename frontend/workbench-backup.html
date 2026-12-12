@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>全库接班备份</title>
+  <link rel="stylesheet" href="./release-pages.css">
+</head>
+<body>
+  <nav><a href="/">返回工作台</a><a href="./release-smoke.html">发布冒烟检查</a><a href="./release-handover.html">站点接班</a></nav>
+  <main>
+    <h1>全库接班备份</h1>
+    <section>
+      <h2>导出全库接班材料</h2>
+      <p>包含工作台条目、已发出的冒烟检查单、已验收和待核回执、公开回执、读者简报与站点领取等全部本机办理事实。导出按分片进行并在片间让出主线程。</p>
+      <button id="backup-export" type="button">导出全库接班材料</button>
+    </section>
+    <section>
+      <h2>选入接班材料</h2>
+      <p>合并不覆盖本机原有记录：同号外来工作台记录另编号并保留来源，检查单重新指向本机项目；同键业务事实以本机为准。重复选入同一份材料不会产生重复记录。</p>
+      <label>接班文件 <input id="backup-file" type="file" accept=".ndjson,.json,application/json,application/x-ndjson"></label>
+      <button id="backup-import" type="button">提交全库接班导入</button>
+      <output id="backup-progress" role="status"></output>
+      <output id="backup-status" role="status"></output>
+      <p><button id="backup-reload" type="button" hidden>刷新页面查看接班结果</button></p>
+      <p id="backup-summary"></p>
+    </section>
+  </main>
+  <script type="module" src="./workbench-backup-page.js"></script>
+</body>
+</html>

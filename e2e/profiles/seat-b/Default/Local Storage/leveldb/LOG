@@ -1,0 +1,5 @@
+2026/12/12-10:44:33.545 7573 Creating DB /workspace/e2e/profiles/seat-b/Default/Local Storage/leveldb since it was missing.
+2026/12/12-10:44:33.553 7573 Reusing MANIFEST /workspace/e2e/profiles/seat-b/Default/Local Storage/leveldb/MANIFEST-000001
+2026/12/12-10:44:37.346 7577 Level-0 table #5: started
+2026/12/12-10:44:37.349 7577 Level-0 table #5: 22628 bytes OK
+2026/12/12-10:44:37.352 7577 Delete type=0 #3

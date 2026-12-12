@@ -1,0 +1,10 @@
+{
+  "type": "smoke-service-transfer-preparation",
+  "id": "20f77e45-1e90-4f52-9338-1578725c2639",
+  "site": "乙二站",
+  "version": "3.3.0",
+  "buildId": "f691a6031a8dec691d3b279dda8b6a7cf62aa306a46ec878346c92c4064da56c",
+  "publishedAt": "2026-12-12T10:38:13.062Z",
+  "smokeId": "57c0bc8a-02f1-4830-8504-25643e67905a",
+  "project": "TSMK-2002"
+}

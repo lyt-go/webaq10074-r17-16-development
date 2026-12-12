@@ -6,6 +6,7 @@
         <p class="page-desc">汇总各业务模块的关键指标，先看总量再看异常。</p>
       </div>
       <div class="page-actions">
+        <a class="btn" href="/workbench-backup.html">全库接班备份（含办理事实）</a>
         <button class="btn" type="button" @click="refresh">重新统计</button>
       </div>
     </header>

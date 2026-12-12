@@ -1,0 +1,13 @@
+{
+  "name": "e2e",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "scenario": "node scenario.mjs",
+    "capacity": "node capacity.mjs"
+  },
+  "dependencies": {
+    "playwright": "^1.66.0"
+  }
+}
